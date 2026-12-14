@@ -70,4 +70,4 @@ Complete rewrite of the original single-file system (kept in `legacy/` for refer
 - **Stale reads under lock.** Rows locked by an evaluation could be read from a stale cache; they are
   now refreshed on lock.
 
-[1.0.0]: https://github.com/itsuki-ALMA/mostra-descoberta/releases/tag/v1.0.0
+[1.0.0]: https://github.com/jconst-dev/mostra-descoberta/releases/tag/v1.0.0

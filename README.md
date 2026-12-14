@@ -65,7 +65,7 @@ No paid services or CDNs are needed. See [docs/architecture.md](docs/architectur
 Prerequisites: Docker Engine with the Compose plugin.
 
 ```bash
-git clone https://github.com/itsuki-ALMA/mostra-descoberta.git
+git clone https://github.com/jconst-dev/mostra-descoberta.git
 cd mostra-descoberta
 cp .env.example .env                 # edit: POSTGRES_PASSWORD, MD_PUBLIC_BASE_URL, MD_ALLOWED_HOSTS
 docker compose build

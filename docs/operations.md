@@ -6,7 +6,7 @@ Requirements: a Linux host with Docker Engine and the Compose plugin. For HTTPS,
 the host with ports 80/443 open.
 
 ```bash
-git clone https://github.com/itsuki-ALMA/mostra-descoberta.git
+git clone https://github.com/jconst-dev/mostra-descoberta.git
 cd mostra-descoberta
 cp .env.example .env          # set POSTGRES_PASSWORD, MD_PUBLIC_BASE_URL, MD_ALLOWED_HOSTS, MD_DOMAIN
 docker compose build
