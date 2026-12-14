@@ -1,0 +1,66 @@
+# Production-like stack. Copy .env.example to .env and fill it in first.
+#   docker compose up -d db
+#   docker compose run --rm app alembic upgrade head          # explicit migration step
+#   docker compose run --rm -T app python -m app.cli create-admin --email you@example.org --name "You" --password-stdin
+#   docker compose up -d app
+# HTTPS (optional, free certificates via Caddy): set MD_DOMAIN and run with --profile https.
+
+name: mostra-descoberta
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mostra}
+      POSTGRES_USER: ${POSTGRES_USER:-mostra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [backend]          # private: no published port
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: mostra-descoberta:1.0.0
+    restart: unless-stopped
+    env_file: ${MD_ENV_FILE:-.env}
+    environment:
+      MD_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-mostra}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-mostra}
+      # Trust X-Forwarded-For only from the proxy network (client IPs for rate limiting).
+      MD_FORWARDED_ALLOW_IPS: ${MD_FORWARDED_ALLOW_IPS:-*}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend, frontend]
+    ports:
+      - "${MD_BIND:-127.0.0.1}:${MD_PORT:-8000}:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      MD_DOMAIN: ${MD_DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [app]
+    networks: [frontend]
+
+networks:
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  db-data:
+  caddy-data:

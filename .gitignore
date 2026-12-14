@@ -1,9 +1,30 @@
-# dados locais (contêm PIN e avaliações)
+# Local data (contains real event data and credentials) — never commit
 mostra.db
 mostra.db-journal
+legacy/mostra.db
 backups/
-# execução
+*.dump
+.env
+
+# Runtime
 server.log
 .server.pid
+
+# Python
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+test-results/
+playwright-report/

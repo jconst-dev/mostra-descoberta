@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Design tokens: scientific/educational identity, AA contrast on white and on brand surfaces. */
+@theme {
+  --color-brand-50: #eef7f8;
+  --color-brand-100: #d3ebee;
+  --color-brand-600: #136f7d;
+  --color-brand-700: #0f5866;
+  --color-brand-800: #0f4c5c;
+  --color-accent-500: #e9a23b;
+  --color-accent-700: #9a5b0a;
+  --color-ok-700: #1d6b3a;
+  --color-ok-50: #e9f6ee;
+  --color-warn-700: #8a4b00;
+  --color-warn-50: #fff4e0;
+  --color-danger-700: #a4161a;
+  --color-danger-50: #fdecec;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --radius-card: 0.9rem;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+:focus-visible { outline: 3px solid var(--color-accent-500); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print { .no-print { display: none !important; } body { background: white; } }
